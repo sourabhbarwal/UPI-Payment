@@ -9,6 +9,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      GOOSE_DBSTRING: postgres://user:password@localhost:5432/coredb?sslmode=disable
+      KAFKA_ADDR: localhost:9092
     steps:
       - name: Check out source
         uses: actions/checkout@v4

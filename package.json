@@ -1,0 +1,26 @@
+{
+  "name": "core-service",
+  "version": "1.0.0",
+  "description": "Core Service - NPCI Switch Orchestrator (Node.js)",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.13.0"
+  },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "dev": "node --watch scripts/start.js",
+    "db:migrate": "node scripts/migrate.js",
+    "test": "node --test",
+    "test:integration": "node scripts/run-integration-tests.js",
+    "demo": "node scripts/run-demo.js",
+    "demo:bank": "node scripts/run-bank-simulator.js",
+    "demo:send": "node scripts/send-demo-payment.js",
+    "test:e2e": "node scripts/run-scenarios.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.13.1",
+    "protobufjs": "^7.4.0"
+  }
+}

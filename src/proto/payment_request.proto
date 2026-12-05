@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package pb;
+
+message PaymentRequest {
+  string transaction_id = 1;
+  string payer_account_id = 2;
+  string payee_account_id = 3;
+  int64 amount = 4;
+  string payer_bank_code = 5;
+  string payee_bank_code = 6;
+  reserved 7;
+}

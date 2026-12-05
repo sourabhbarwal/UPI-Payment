@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package pb;
+
+message BankResponse {
+  string transaction_id = 1;
+  string bank_reference_id = 2;
+  bool success = 3;
+  string error_message = 4;
+  string type = 5;
+}

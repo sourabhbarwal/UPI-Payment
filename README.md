@@ -38,6 +38,34 @@ npm run test:e2e
 
 The integration and end-to-end commands need PostgreSQL and Kafka running. `npm test` runs the unit suite and skips service-dependent integration cases.
 
+## Visual portfolio demo
+
+Start the local PostgreSQL and Kafka dependencies, then run the full showcase:
+
+```powershell
+docker compose up -d --wait postgres kafka
+npm run demo:visual
+```
+
+Open the printed `http://127.0.0.1:3000` address in your browser. The local dashboard lets you submit a synthetic payment, watch recent transaction states update, and inspect amounts, retry counts, bank references, and failure notes. It polls the database; it is not an event-by-event audit trail. The showcase runner starts the core, simulated bank, and dashboard together. Press `Ctrl+C` to stop those processes, then use `docker compose down` to stop the infrastructure while preserving its database volume.
+
+To run only the dashboard, start `npm start` and `npm run demo:bank` in separate PowerShell windows, then run `npm run dashboard` in another. The dashboard binds to `127.0.0.1` and does not expose Kafka or PostgreSQL to the browser.
+
+The simulated bank succeeds by default. You can set a failure mode before `npm run demo:visual` to make every payment in that showcase run exercise the selected path:
+
+```powershell
+$env:DEMO_BANK_FAIL_DEBIT = 'true'
+npm run demo:visual
+```
+
+Other useful modes are `$env:DEMO_BANK_FAIL_CREDIT_COUNT = '1'` for one failed credit followed by success, `4` for credit retries followed by a refund, or `4` together with `$env:DEMO_BANK_FAIL_REFUND = 'true'` to show manual intervention. These are simulator settings, not payment choices sent to a real bank. After stopping the showcase, clear any settings you used:
+
+```powershell
+Remove-Item Env:DEMO_BANK_FAIL_DEBIT -ErrorAction SilentlyContinue
+Remove-Item Env:DEMO_BANK_FAIL_CREDIT_COUNT -ErrorAction SilentlyContinue
+Remove-Item Env:DEMO_BANK_FAIL_REFUND -ErrorAction SilentlyContinue
+```
+
 Run one happy-path payment demo:
 
 ```powershell
@@ -75,6 +103,8 @@ Stop the containerized app with `docker compose --profile app stop core-service`
 | `npm run demo` | Run one successful local payment |
 | `npm run demo:bank` | Start the simulated bank adapter |
 | `npm run demo:send` | Submit a demo payment request |
+| `npm run demo:visual` | Start the core, simulated bank, and local visual dashboard |
+| `npm run dashboard` | Start only the local dashboard/API |
 | `npm start` | Migrate and start the host-based core service |
 | `npm run dev` | Start the core with Node's file watcher |
 

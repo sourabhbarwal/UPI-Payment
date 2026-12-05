@@ -15,7 +15,9 @@
     "demo": "node scripts/run-demo.js",
     "demo:bank": "node scripts/run-bank-simulator.js",
     "demo:send": "node scripts/send-demo-payment.js",
-    "test:e2e": "node scripts/run-scenarios.js"
+    "test:e2e": "node scripts/run-scenarios.js",
+    "dashboard": "node scripts/dashboard.js",
+    "demo:visual": "node scripts/run-visual-demo.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",

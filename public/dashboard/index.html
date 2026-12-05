@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f8">
+    <meta name="description" content="A local-only visual demo of a simulated UPI-style payment switch.">
+    <title>Switchboard — Payment Simulator</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Switchboard home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M7 11h20l-5-5m7 19H9l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18" cy="18" r="3.3" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>switchboard</strong><small>PAYMENT SIMULATOR</small></span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation" aria-label="Main navigation">
+          <a class="nav-item active" href="#overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-item" href="#new-payment">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New payment</span>
+          </a>
+          <a class="nav-item" href="#activity">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M4 12h16M4 18.5h16"/><circle cx="7" cy="5.5" r=".7" fill="currentColor"/><circle cx="7" cy="12" r=".7" fill="currentColor"/><circle cx="7" cy="18.5" r=".7" fill="currentColor"/></svg>
+            <span>Transactions</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-status">
+          <span class="status-orb" aria-hidden="true"></span>
+          <div><strong>LOCAL SANDBOX</strong><small>No real payment rails</small></div>
+        </div>
+        <p class="sidebar-foot">Built for learning and portfolio demos.</p>
+      </aside>
+
+      <main id="overview" class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong>Overview</strong></div>
+          <div id="apiStatus" class="api-status" role="status" aria-live="polite">
+            <span class="api-dot"></span><span id="apiStatusText">Connecting to local API</span>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="page-heading">
+            <div>
+              <p class="eyebrow">PAYMENT ORCHESTRATION · LOCAL DEMO</p>
+              <h1>Good to see you<span class="heading-period">.</span></h1>
+              <p class="heading-copy">Explore a simulated payment journey, from request to final outcome.</p>
+            </div>
+            <div class="demo-pill"><span></span> SIMULATED ENVIRONMENT</div>
+          </section>
+
+          <section class="safety-banner" aria-label="Important simulation notice">
+            <span class="safety-icon" aria-hidden="true">i</span>
+            <p><strong>Safe sandbox.</strong> Uses synthetic accounts and a fake bank. No real money, bank connections, or payment credentials.</p>
+          </section>
+
+          <section class="stats-grid" aria-label="Recent transaction summary">
+            <article class="stat-card">
+              <div class="stat-top"><span>Recent transactions</span><span class="stat-icon icon-neutral" aria-hidden="true">↗</span></div>
+              <strong id="statTotal" class="stat-value">—</strong>
+              <small>Latest 50 records</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Completed</span><span class="stat-icon icon-green" aria-hidden="true">✓</span></div>
+              <strong id="statSuccess" class="stat-value">—</strong>
+              <small>Credit confirmed</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>In progress</span><span class="stat-icon icon-blue" aria-hidden="true">◷</span></div>
+              <strong id="statProcessing" class="stat-value">—</strong>
+              <small>Waiting on a simulated step</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Needs attention</span><span class="stat-icon icon-amber" aria-hidden="true">!</span></div>
+              <strong id="statAttention" class="stat-value">—</strong>
+              <small>Manual intervention cases</small>
+            </article>
+          </section>
+
+          <div class="dashboard-grid">
+            <section id="new-payment" class="panel payment-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">TRY THE FLOW</p><h2>Create a payment</h2></div>
+                <span class="panel-step">01</span>
+              </div>
+              <p class="panel-intro">Submit a synthetic request to the local Kafka payment pipeline.</p>
+
+              <form id="paymentForm">
+                <label class="field-label" for="amount">Amount <span>INR</span></label>
+                <div class="amount-input-wrap">
+                  <span aria-hidden="true">₹</span>
+                  <input id="amount" name="amount" type="number" value="250.00" min="0.01" max="1000000" step="0.01" inputmode="decimal" required>
+                </div>
+                <p class="field-hint">₹0.01 to ₹10,00,000 · up to 2 decimal places</p>
+
+                <div class="transfer-route" aria-label="Synthetic payer to synthetic payee">
+                  <div class="account-card">
+                    <span class="account-avatar payer-avatar">P</span>
+                    <span><small>FROM · SIMULATED</small><strong>Demo Payer</strong><em>SIM-PAYER</em></span>
+                  </div>
+                  <span class="route-arrow" aria-hidden="true">→</span>
+                  <div class="account-card">
+                    <span class="account-avatar payee-avatar">R</span>
+                    <span><small>TO · SIMULATED</small><strong>Demo Payee</strong><em>SIM-PAYEE</em></span>
+                  </div>
+                </div>
+
+                <button id="submitPayment" class="primary-button" type="submit">
+                  <span>Run simulated payment</span><span aria-hidden="true">→</span>
+                </button>
+                <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+              </form>
+
+              <div class="flow-note">
+                <span class="flow-note-icon" aria-hidden="true">↗</span>
+                <p><strong>What happens next?</strong><br>The core simulates debit → credit, then retries or refunds if needed.</p>
+              </div>
+            </section>
+
+            <section id="activity" class="panel activity-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">LIVE FROM POSTGRESQL</p><h2>Recent activity</h2></div>
+                <button id="refreshButton" class="icon-button" type="button" aria-label="Refresh transactions" title="Refresh">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9a6.5 6.5 0 0 1 11-2L20 12M4 12l2.9 5a6.5 6.5 0 0 0 11-2"/></svg>
+                </button>
+              </div>
+              <p class="panel-intro">Select a transaction to inspect its latest state.</p>
+              <div class="activity-columns" aria-hidden="true"><span>TRANSACTION</span><span>STATUS</span><span>AMOUNT</span></div>
+              <div id="transactionList" class="transaction-list" aria-live="polite">
+                <div class="empty-state"><span class="empty-graphic" aria-hidden="true">↗</span><strong>No transactions yet</strong><span>Submit a simulated payment to get started.</span></div>
+              </div>
+              <p id="activityMessage" class="activity-message" role="status"></p>
+            </section>
+
+            <section class="panel detail-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">TRANSACTION INSPECTOR</p><h2>Payment details</h2></div>
+                <span class="detail-mark" aria-hidden="true">↗</span>
+              </div>
+              <div id="detailEmpty" class="detail-empty">
+                <span class="detail-empty-icon" aria-hidden="true">◎</span>
+                <strong>Nothing selected</strong>
+                <span>Choose a recent transaction to view its recorded details.</span>
+              </div>
+              <div id="detailContent" class="detail-content" hidden>
+                <div class="detail-amount-block">
+                  <span>PAYMENT AMOUNT</span>
+                  <strong id="detailAmount">—</strong>
+                  <span id="detailStatus" class="status-badge">—</span>
+                </div>
+                <dl class="detail-list">
+                  <div><dt>Transaction ID</dt><dd id="detailId" class="mono-value">—</dd></div>
+                  <div><dt>From account</dt><dd id="detailPayer">—</dd></div>
+                  <div><dt>To account</dt><dd id="detailPayee">—</dd></div>
+                  <div><dt>Credit retries</dt><dd id="detailRetries">—</dd></div>
+                  <div><dt>Debit reference</dt><dd id="detailDebitRef" class="mono-value">—</dd></div>
+                  <div><dt>Credit reference</dt><dd id="detailCreditRef" class="mono-value">—</dd></div>
+                  <div><dt>Last updated</dt><dd id="detailUpdated">—</dd></div>
+                </dl>
+                <div id="failureBox" class="failure-box" hidden><strong>Failure / attention note</strong><p id="detailFailure"></p></div>
+                <p class="audit-note">Current database record, not a full event-by-event audit trail.</p>
+              </div>
+              <div class="detail-footer"><span class="footer-lock" aria-hidden="true">◇</span> Synthetic data only</div>
+            </section>
+          </div>
+
+          <footer class="page-footer">
+            <span>SWITCHBOARD <span class="footer-dot">·</span> LOCAL PAYMENT SIMULATOR</span>
+            <span>NO REAL BANK CONNECTIONS</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
